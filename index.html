@@ -1,127 +1,64 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#090b12">
-<title>ULTRON // Rover Control</title>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#09090d"><title>ULTRON // CONTROL</title>
 <style>
-:root{--bg:#080a10;--panel:#111722;--line:#263448;--red:#ff334f;--cyan:#36d9ff;--text:#e9f3ff;--muted:#8192a8}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#17263a 0,#080a10 48%);color:var(--text);font:14px system-ui,Segoe UI,sans-serif;min-height:100vh}
-header{padding:18px 16px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1d2b3b}
-.brand{font-weight:900;letter-spacing:3px;font-size:18px}.brand span{color:var(--red)}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
-.status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.dot{width:8px;height:8px;border-radius:50%;background:#687386}.dot.on{background:#35e6a0;box-shadow:0 0 10px #35e6a0}
-main{max-width:900px;margin:auto;padding:14px;display:grid;gap:12px}
-.panel{background:linear-gradient(145deg,#131c29,#0d131d);border:1px solid var(--line);border-radius:16px;padding:13px;box-shadow:0 8px 28px #0005}
-.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
-button{border:1px solid #33465c;background:#182436;color:var(--text);border-radius:11px;padding:12px 14px;font-weight:750;letter-spacing:.5px;cursor:pointer;touch-action: manipulation}
-button:active,.active{background:#263d54;border-color:var(--cyan);box-shadow:0 0 13px #36d9ff33}
-.primary{background:#17364a;border-color:#247a9b;color:#b8f3ff}.danger{background:#421b28;border-color:#a83249;color:#ffdbe1}.small{padding:8px 10px;font-size:11px}
-h2{font-size:11px;letter-spacing:2px;color:var(--cyan);margin:0 0 12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.joystick{height:170px;max-width:260px;width:100%;margin:auto;border-radius:50%;border:1px solid #39506a;background:radial-gradient(circle,#172a3c 0,#0c1420 67%);position:relative;touch-action:none;box-shadow:inset 0 0 30px #0008}
-.joy-knob{position:absolute;width:66px;height:66px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid var(--cyan);background:radial-gradient(circle at 35% 30%,#33556b,#101b29 70%);box-shadow:0 0 18px #36d9ff55;pointer-events:none}
-.joy-label{font-size:10px;text-align:center;color:var(--muted);margin-top:8px;letter-spacing:1px}
-.metric{font:12px ui-monospace,monospace;color:#b4c5d8}.metric b{color:var(--cyan)}
-.btn-grid button{min-height:54px}.btn-grid .stop{grid-column:span 3}
-input[type=range]{width:100%;accent-color:var(--cyan)}label{font-size:11px;color:var(--muted);display:block;margin-bottom:7px}
-select{background:#101a28;color:var(--text);border:1px solid var(--line);padding:9px;border-radius:9px}
-.note{font-size:11px;color:var(--muted);line-height:1.5}.value{font:700 13px ui-monospace,monospace;color:var(--cyan)}
-@media(max-width:600px){main{padding:10px}.grid2{gap:8px}.panel{padding:11px}.joystick{height:145px}.joy-knob{width:58px;height:58px}button{padding:11px 10px}}
-</style>
-</head>
-<body>
-<header>
- <div><div class="brand">ULTRON<span> //</span> CONTROL</div><div class="sub">MOBILE ROVER INTERFACE</div></div>
- <div class="status"><i class="dot" id="dot"></i><span id="status">DISCONNECTED</span></div>
-</header>
+:root{--r:#ff3152;--bg:#09090d;--p:#15151c;--line:#49303a;--muted:#aaa0a6}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#38111d,transparent 45%),var(--bg);color:#f7f2f4;font:14px system-ui}
+header{padding:15px 18px;border-bottom:1px solid #4d202c;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#09090def;z-index:3}
+.logo{font-size:20px;font-weight:950;letter-spacing:3px}.logo span{color:var(--r)}small,.hint{color:var(--muted);font-size:10px;letter-spacing:1px}
+main{max-width:900px;margin:auto;padding:12px;display:grid;gap:12px}.panel{background:linear-gradient(145deg,#191820,#101016);border:1px solid var(--line);border-radius:15px;padding:14px;box-shadow:0 8px 25px #0008}
+h2{font-size:10px;letter-spacing:2px;color:var(--r);margin:0}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+button,select{background:#24212a;color:#fff;border:1px solid #59404a;border-radius:9px;padding:11px 13px;font-weight:750;font-size:11px;letter-spacing:.5px}
+button:active,.sel{border-color:var(--r);box-shadow:0 0 14px #ff315244}.primary{background:linear-gradient(130deg,#a71937,#591020);border-color:#ff536d}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mode button{padding:14px}
+.sub{display:flex;gap:8px;margin:12px 0}.sub button{flex:1}
+.joystick{width:min(100%,205px);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;touch-action:none;border:1px solid #873347;background:radial-gradient(circle,#38202a,#15121a 68%,#09090d);box-shadow:inset 0 0 30px #000}
+.joystick:before,.joystick:after{content:"";position:absolute;inset:14%;border:1px solid #6a2c3d;border-radius:50%}.joystick:after{inset:32%}
+.knob{position:absolute;left:50%;top:50%;width:31%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:2px solid #ff7085;background:radial-gradient(circle at 35% 30%,#813349,#20121a);box-shadow:0 0 20px #ff315277;pointer-events:none}
+.center{text-align:center}.caption{font-size:9px;letter-spacing:2px;color:#c0aeb4;margin-top:8px}
+.radar{width:min(75vw,300px);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;overflow:hidden;border:1px solid #a13b50;background:repeating-radial-gradient(circle,transparent 0 19%,#592635 19.5% 20%,transparent 20.5% 39%),linear-gradient(90deg,transparent 49.7%,#733044 50%,transparent 50.3%),linear-gradient(0deg,transparent 49.7%,#733044 50%,transparent 50.3%),radial-gradient(circle,#29121c,#09090d 72%)}
+.radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent 0 310deg,#ff315244 355deg,#ff3152aa 360deg);animation:sweep 3.5s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.blip{position:absolute;width:8px;height:8px;border-radius:50%;background:#ffbd68;box-shadow:0 0 12px #ffbd68;left:68%;top:32%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:12px}.stat{background:#211820;border:1px solid #56303c;padding:10px;border-radius:9px;text-align:center}.stat b{display:block;color:var(--r);font:700 17px ui-monospace}
+.buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.buttons button{min-height:48px}.wide{grid-column:span 3}.stop{background:#9d1833;border-color:#ff536d;font-weight:900}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+input[type=range]{width:100%;accent-color:var(--r)}.note{font-size:10px;color:var(--muted);line-height:1.5;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:520px){main{padding:9px}.panel{padding:11px}.joystick{width:min(100%,165px)}.stats b{font-size:14px}}
+</style></head><body>
+<header><div><div class="logo">ULTRON <span>//</span> CONTROL</div><small>MOBILE ROVER INTERFACE</small></div><small id="status">● DISCONNECTED</small></header>
 <main>
- <section class="panel">
-  <div class="row between">
-   <div><h2>WIRELESS LINK</h2><div class="note">Connect to your ESP32 BLE device.</div></div>
-   <button class="primary" id="connect">CONNECT BLE</button>
-  </div>
-  <div class="row" style="margin-top:10px"><button class="small danger" id="disconnect">DISCONNECT</button><span class="metric" id="deviceName">No device selected</span></div>
- </section>
- <section class="panel">
-  <div class="row between"><h2>DRIVE MODE</h2><select id="mode"><option value="stick">DUAL JOYSTICK</option><option value="tilt">PHONE TILT</option></select></div>
-  <div class="grid2" id="sticks">
-   <div><div class="joystick" id="leftJoy"><div class="joy-knob"></div></div><div class="joy-label">LEFT STICK · THROTTLE</div></div>
-   <div><div class="joystick" id="rightJoy"><div class="joy-knob"></div></div><div class="joy-label">RIGHT STICK · STEERING</div></div>
-  </div>
-  <div id="tiltPanel" hidden class="note">Enable motion access, then tilt your phone. Forward/backward tilt controls throttle; left/right tilt controls steering.</div>
-  <div class="row between" style="margin-top:12px"><span class="metric">THROTTLE <b id="throttleVal">0</b></span><span class="metric">STEERING <b id="steerVal">0</b></span></div>
-  <div class="row" style="margin-top:10px"><button id="motion" class="small">ENABLE MOTION SENSORS</button><button id="recenter" class="small">RECENTER</button></div>
- </section>
- <section class="panel">
-  <h2>AUXILIARY COMMANDS</h2>
-  <div class="grid3 btn-grid">
-   <button data-cmd="LIGHT">LIGHT</button><button data-cmd="TURBO">TURBO</button><button data-cmd="HORN">HORN</button>
-   <button data-cmd="SERVO_L">SERVO ◀</button><button data-cmd="SERVO_C">SERVO CENTER</button><button data-cmd="SERVO_R">SERVO ▶</button>
-   <button data-cmd="AUTO">AUTO MODE</button><button data-cmd="CAMERA">CAMERA</button><button data-cmd="AUX">AUX 1</button>
-   <button class="danger stop" id="stop">EMERGENCY STOP</button>
-  </div>
- </section>
- <section class="panel">
-  <h2>PERFORMANCE</h2>
-  <div class="row between"><label for="speed">MOTOR SPEED</label><span class="value" id="speedText">60%</span></div>
-  <input id="speed" type="range" min="0" max="100" value="60">
-  <div class="row between" style="margin-top:12px"><label for="sensitivity">TILT SENSITIVITY</label><span class="value" id="sensText">1.0×</span></div>
-  <input id="sensitivity" type="range" min="5" max="20" value="10">
-  <p class="note">This page sends control values over BLE. The matching ESP32 firmware must implement the same BLE service and command format. Use HTTPS hosting for Chrome motion-sensor permissions.</p>
- </section>
+<section class="panel"><div class="top"><h2>01 / WIRELESS LINK</h2><button class="primary" id="connect">CONNECT BLE</button></div><div class="row"><button id="disconnect">DISCONNECT</button><small id="device">NO DEVICE SELECTED</small></div></section>
+<section class="panel"><div class="top"><h2>02 / CONTROL MODE</h2><small id="modeLabel">MANUAL</small></div>
+<div class="mode"><button class="sel" id="manual">MANUAL</button><button id="auto">AUTO NAVIGATION</button></div>
+<div id="manualArea"><div class="sub"><button class="sel" id="joyMode">JOYSTICK</button><button id="tiltMode">PHONE TILT</button></div>
+<div class="grid2" id="sticks"><div class="center"><div class="joystick" id="throttle"><i class="knob"></i></div><div class="caption">THROTTLE</div></div><div class="center"><div class="joystick" id="steering"><i class="knob"></i></div><div class="caption">STEERING</div></div></div>
+<div id="tiltArea" hidden><div class="row between"><b id="sensorStatus">MOTION SENSOR OFF</b><button id="enableMotion">ENABLE SENSORS</button></div><button id="recenter">RECENTER</button></div></div>
+<div id="autoArea" hidden><b>AUTONOMOUS RADAR MODE</b><p class="note">Requires ESP32 firmware for servo scanning, distance measurements and safe obstacle avoidance.</p><button id="startAuto" class="primary">START AUTO</button><button id="stopAuto">STOP AUTO</button></div></section>
+<section class="panel"><div class="top"><h2>03 / PROXIMITY RADAR</h2><small id="radarStatus">WAITING FOR SENSOR</small></div><div class="radar"><i class="blip"></i></div><div class="stats"><div class="stat"><small>LEFT</small><b id="left">-- cm</b></div><div class="stat"><small>CENTRE</small><b id="centre">-- cm</b></div><div class="stat"><small>RIGHT</small><b id="right">-- cm</b></div></div><p class="note">Radar sweep is currently a visual animation. Live obstacle dots and distances need ESP32 sensor data.</p></section>
+<section class="panel"><div class="top"><h2>04 / AUXILIARY COMMANDS</h2><small>EXTRA FUNCTIONS</small></div><div class="buttons">
+<button data-cmd="LIGHT">◉ LIGHT</button><button data-cmd="TURBO">⚡ TURBO</button><button data-cmd="HORN">HORN</button>
+<button data-cmd="SERVO_L">SERVO ◀</button><button data-cmd="SERVO_C">SERVO CENTER</button><button data-cmd="SERVO_R">SERVO ▶</button>
+<button data-cmd="CAMERA">CAMERA</button><button data-cmd="AUX1">AUX 1</button><button data-cmd="AUX2">AUX 2</button><button class="wide stop" id="estop">EMERGENCY STOP</button></div></section>
+<section class="panel"><div class="top"><h2>05 / PERFORMANCE</h2><small>SETTINGS</small></div><div class="row between"><small>MOTOR POWER</small><b id="speedVal">60%</b></div><input id="speed" type="range" min="0" max="100" value="60"><div class="row between"><small>TILT SENSITIVITY</small><b id="sensVal">1.0×</b></div><input id="sens" type="range" min="5" max="20" value="10"><p class="note">Test with drive wheels lifted clear of the floor. Emergency stop only works when supported by the ESP32 firmware.</p></section>
 </main>
 <script>
-const SERVICE='8f3a0001-7c5b-4f2a-9d6e-1a2b3c4d5e6f';
-const CHAR='8f3a0002-7c5b-4f2a-9d6e-1a2b3c4d5e6f';
-let characteristic=null, throttle=0, steer=0, speed=60, tiltBase={beta:0,gamma:0}, motionEnabled=false;
-const $=id=>document.getElementById(id);
-function setStatus(s,on=false){$('status').textContent=s;$('dot').classList.toggle('on',on)}
-function send(obj){if(!characteristic)return;const data=new TextEncoder().encode(JSON.stringify(obj)+'\n');characteristic.writeValue(data).catch(()=>setStatus('WRITE ERROR'))}
-function updateDrive(){ $('throttleVal').textContent=Math.round(throttle);$('steerVal').textContent=Math.round(steer);send({type:'drive',throttle:Math.round(throttle),steer:Math.round(steer),speed});}
-async function connect(){
- if(!navigator.bluetooth){alert('Web Bluetooth is not available. Use Chrome on Android over HTTPS.');return}
- try{
-  const device=await navigator.bluetooth.requestDevice({filters:[{services:[SERVICE]}]});
-  $('deviceName').textContent=device.name||'ESP32 BLE';
-  device.addEventListener('gattserverdisconnected',()=>{characteristic=null;setStatus('DISCONNECTED')});
-  const server=await device.gatt.connect(), service=await server.getPrimaryService(SERVICE);
-  characteristic=await service.getCharacteristic(CHAR);setStatus('CONNECTED',true);
- }catch(e){setStatus('CONNECTION FAILED');alert(e.message)}
-}
-$('connect').onclick=connect;
-$('disconnect').onclick=()=>{if(characteristic){characteristic.service.device.gatt.disconnect();characteristic=null}setStatus('DISCONNECTED')};
-function setupJoy(id,axis){
- const el=$(id),knob=el.querySelector('.joy-knob');let active=false;
- function move(e){const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,lim=r.width*.34;
- let dx=e.clientX-cx,dy=e.clientY-cy,len=Math.hypot(dx,dy);if(len>lim){dx=dx/len*lim;dy=dy/len*lim}
- knob.style.left=`calc(50% + ${dx}px)`;knob.style.top=`calc(50% + ${dy}px)`;
- const x=Math.max(-100,Math.min(100,dx/lim*100)),y=Math.max(-100,Math.min(100,-dy/lim*100));
- if(axis==='left')throttle=y;else steer=x;updateDrive();
- }
- function reset(){active=false;knob.style.left='50%';knob.style.top='50%';if(axis==='left')throttle=0;else steer=0;updateDrive()}
- el.addEventListener('pointerdown',e=>{active=true;el.setPointerCapture(e.pointerId);move(e)});
- el.addEventListener('pointermove',e=>{if(active)move(e)});
- el.addEventListener('pointerup',reset);el.addEventListener('pointercancel',reset);
-}
-setupJoy('leftJoy','left');setupJoy('rightJoy','right');
-$('mode').onchange=()=>{const tilt=$('mode').value==='tilt';$('sticks').hidden=tilt;$('tiltPanel').hidden=!tilt;if(tilt&&!motionEnabled)enableMotion()};
-$('speed').oninput=e=>{$('speedText').textContent=e.target.value+'%';speed=+e.target.value;send({type:'speed',speed})};
-$('sensitivity').oninput=e=>$('sensText').textContent=(e.target.value/10).toFixed(1)+'×';
-document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>{send({type:'button',command:b.dataset.cmd});b.classList.add('active');setTimeout(()=>b.classList.remove('active'),180)}));
-$('stop').onclick=()=>{throttle=0;steer=0;updateDrive();send({type:'stop'});};
-$('recenter').onclick=()=>{tiltBase={beta:window._beta||0,gamma:window._gamma||0};throttle=0;steer=0;updateDrive()};
-async function enableMotion(){
- if(typeof DeviceOrientationEvent==='undefined'){alert('Motion sensors are not available in this browser.');return}
- try{if(typeof DeviceOrientationEvent.requestPermission==='function'){const p=await DeviceOrientationEvent.requestPermission();if(p!=='granted')throw new Error('Motion permission denied')}
- window.addEventListener('deviceorientation',e=>{window._beta=e.beta||0;window._gamma=e.gamma||0;if($('mode').value!=='tilt')return;
- const sens=+$('sensitivity').value/10;
- throttle=Math.max(-100,Math.min(100,((tiltBase.beta-(e.beta||0))*2.5*sens)));
- steer=Math.max(-100,Math.min(100,((e.gamma||0)-tiltBase.gamma)*2.5*sens));updateDrive();
- });motionEnabled=true;$('motion').textContent='MOTION ENABLED';
- }catch(e){alert(e.message)}
-}
-$('motion').onclick=enableMotion;
-window.addEventListener('pagehide',()=>{if(characteristic)send({type:'stop'})});
-</script>
-</body></html>
+const SU='8f3a0001-7c5b-4f2a-9d6e-1a2b3c4d5e6f',CU='8f3a0002-7c5b-4f2a-9d6e-1a2b3c4d5e6f';let ch=null,dev=null,t=0,s=0,power=60,tilt=false,baseB=0,baseG=0,mode='manual',input='joy',motion=false;const $=x=>document.getElementById(x);
+function send(o){if(ch)ch.writeValue(new TextEncoder().encode(JSON.stringify(o)+'\n')).catch(()=>{})}
+function drive(){send({type:'drive',throttle:Math.round(t),steer:Math.round(s),speed:power})}
+$('connect').onclick=async()=>{try{if(!navigator.bluetooth)throw Error('Web Bluetooth unavailable. Use Chrome over HTTPS.');dev=await navigator.bluetooth.requestDevice({filters:[{services:[SU]}]});$('device').textContent=dev.name||'ESP32';let server=await dev.gatt.connect(),service=await server.getPrimaryService(SU);ch=await service.getCharacteristic(CU);$('status').textContent='● CONNECTED'}catch(e){$('status').textContent='● CONNECTION FAILED';alert(e.message)}};
+$('disconnect').onclick=()=>{if(dev?.gatt.connected)dev.gatt.disconnect();ch=null;$('status').textContent='● DISCONNECTED'};
+function joy(id,axis){let el=$(id),k=el.querySelector('.knob'),down=false;function move(e){let r=el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,lim=r.width*.32,d=Math.hypot(x,y);if(d>lim){x*=lim/d;y*=lim/d}k.style.left=`calc(50% + ${x}px)`;k.style.top=`calc(50% + ${y}px)`;if(axis==='t')t=Math.max(-100,Math.min(100,-y/lim*100));else s=Math.max(-100,Math.min(100,x/lim*100));drive()}function reset(){down=false;k.style.left='50%';k.style.top='50%';if(axis==='t')t=0;else s=0;drive()}el.onpointerdown=e=>{down=true;el.setPointerCapture(e.pointerId);move(e)};el.onpointermove=e=>{if(down)move(e)};el.onpointerup=reset;el.onpointercancel=reset}
+joy('throttle','t');joy('steering','s');
+function nav(m){mode=m;$('manual').classList.toggle('sel',m==='manual');$('auto').classList.toggle('sel',m==='auto');$('manualArea').hidden=m!=='manual';$('autoArea').hidden=m!=='auto';$('modeLabel').textContent=m.toUpperCase();send({type:'mode',mode:m})}
+$('manual').onclick=()=>nav('manual');$('auto').onclick=()=>nav('auto');
+function inputMode(m){input=m;$('joyMode').classList.toggle('sel',m==='joy');$('tiltMode').classList.toggle('sel',m==='tilt');$('sticks').hidden=m!=='joy';$('tiltArea').hidden=m!=='tilt';if(m==='tilt'&&!motion)enableMotion()}
+$('joyMode').onclick=()=>inputMode('joy');$('tiltMode').onclick=()=>inputMode('tilt');
+async function enableMotion(){try{if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted')throw Error('Motion permission denied');window.addEventListener('deviceorientation',e=>{window.bb=e.beta||0;window.gg=e.gamma||0;if(!motion||input!=='tilt'||mode!=='manual')return;let q=+$('sens').value/10;t=Math.max(-100,Math.min(100,(baseB-(e.beta||0))*2.5*q));s=Math.max(-100,Math.min(100,((e.gamma||0)-baseG)*2.5*q));drive()});motion=true;$('sensorStatus').textContent='MOTION SENSOR ACTIVE'}catch(e){alert(e.message)}}
+$('enableMotion').onclick=enableMotion;$('recenter').onclick=()=>{baseB=window.bb||0;baseG=window.gg||0;t=s=0;drive()};
+$('speed').oninput=e=>{power=+e.target.value;$('speedVal').textContent=power+'%';send({type:'speed',speed:power})};$('sens').oninput=e=>$('sensVal').textContent=(e.target.value/10).toFixed(1)+'×';
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>send({type:'button',command:b.dataset.cmd}));
+$('estop').onclick=()=>{t=s=0;drive();send({type:'stop'})};$('startAuto').onclick=()=>send({type:'auto',enabled:true});$('stopAuto').onclick=()=>send({type:'auto',enabled:false});
+</script></body></html>
